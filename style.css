@@ -141,6 +141,8 @@ h3 { letter-spacing: -.035em; }
 .project-aside { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
 .project-aside .eyebrow { color: var(--muted); margin-bottom: 12px; }
 .project-aside h3 { font-size: 22px; line-height: 1.2; }
+.project-aside h3 a { text-decoration: none; }
+.project-aside h3 a:hover { text-decoration: underline; }
 .project-aside p:not(.eyebrow) { max-width: 75ch; color: var(--muted); font-size: 14px; }
 .capability-section { background: var(--paper); border-block: 1px solid var(--line); }
 .capability-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 55px; }
