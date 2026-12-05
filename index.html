@@ -74,28 +74,86 @@
 
 <main id="main">
 <section id="projects" class="section wrap">
-  <div class="section-heading" data-reveal><p class="eyebrow">01 / Selected work</p><h2>A few things<br><em>I've built.</em></h2><p>Infrastructure I use every day, tools that save me a few steps, and small ideas that became part of life at home.</p></div>
+  <div class="section-heading" data-reveal><p class="eyebrow">01 / Selected work</p><h2>A few things<br><em>I've built.</em></h2><p>Infrastructure I use every day, apps my household actually relies on, and small tools that save me a few steps.</p></div>
+  <fieldset class="work-filter" data-reveal>
+    <legend>Show</legend>
+    <input type="radio" name="work" id="work-all" value="all" checked><label for="work-all">All work <span>9</span></label>
+    <input type="radio" name="work" id="work-infra" value="infra"><label for="work-infra">Infrastructure <span>2</span></label>
+    <input type="radio" name="work" id="work-apps" value="apps"><label for="work-apps">Apps <span>4</span></label>
+    <input type="radio" name="work" id="work-tools" value="tools"><label for="work-tools">Tools <span>3</span></label>
+  </fieldset>
   <div class="project-grid">
-    <article class="project project-feature" data-reveal>
+    <article class="project project-feature" data-kind="infra" data-reveal>
       <div class="project-copy"><p class="project-index">Infrastructure &amp; automation</p><h3><a href="https://github.com/ghimireaacs/myhomelab" target="_blank" rel="noopener">myhomelab <span aria-hidden="true">↗</span></a></h3><p>I run this homelab for services I use every day. The repository shares my Kubernetes manifests, Docker Compose stacks, Terraform modules and Ansible playbooks for others to adapt.</p><ul class="chips"><li>Kubernetes</li><li>Docker</li><li>Terraform</li><li>Ansible</li></ul><p class="project-footnote">I experiment, make the useful parts reliable and retire what I no longer need.</p></div>
       <div class="project-art lab-art" aria-hidden="true"><span class="art-caption">A system of connected parts</span><div class="lab-node lab-node-top">NETWORK</div><div class="lab-branches"><div class="lab-node">COMPUTE</div><div class="lab-node">CONTAINERS</div></div><div class="lab-foundation"><span>Storage</span><span>Identity</span><span>Observe</span></div><span class="lab-art-cross">✳</span></div>
     </article>
-    <article class="project project-code" data-reveal>
-      <div class="project-art code-art" aria-hidden="true"><div class="code-window"><div class="code-toolbar"><span>CodeShuttle</span><span>↗</span></div><div class="code-lines"><span><b>01</b> from flask import Flask</span><span><b>02</b> app = Flask(__name__)</span><span><b>03</b></span><span><b>04</b> <em>share(snippets, logs, files)</em></span></div><div class="code-tag">A small tool. A useful purpose.</div></div></div>
+    <article class="project" data-kind="apps" data-reveal>
+      <div class="project-art shots shots-light">
+        <figure class="phone phone-back"><img src="img/receipts-check.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Receipts app checking a scanned receipt, with the shop, title and address filled in by the model"></figure>
+        <figure class="phone phone-front"><img src="img/receipts-spending.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Receipts app spending screen: a monthly total, an eight-month bar chart and spending by category"></figure>
+      </div>
+      <div class="project-copy"><p class="project-index">Self-hosted app &amp; open source</p><h3><a href="https://github.com/ghimireaacs/receipts" target="_blank" rel="noopener">Receipts <span aria-hidden="true">↗</span></a></h3><p>Bills kept ending up in our photo library. Now we snap a receipt or pick a PDF in a phone web app, and a vision model on my own GPU reads the shop, date, total and every line item. It files the document in Paperless and keeps a ledger down to the item, so "how much did we spend on milk?" has an answer.</p><ul class="chips"><li>Python</li><li>FastAPI</li><li>Ollama</li><li>SQLite</li><li>Paperless-ngx</li></ul></div>
+    </article>
+    <article class="project" data-kind="apps" data-reveal>
+      <div class="project-art shots shots-dark">
+        <figure class="phone phone-back"><img src="img/sky-tonight.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Night Sky tonight card: a twilight timeline and what to look for in the southern sky"></figure>
+        <figure class="phone phone-front phone-wide"><img src="img/sky-map.webp" width="1200" height="1085" loading="lazy" decoding="async" alt="Night Sky live chart: a round star map with constellations, planets and a list of bright stars that are up"></figure>
+      </div>
+      <div class="project-copy"><p class="project-index">Web app &amp; astronomy</p><h3>Night Sky</h3><p>I could never find constellations from the city. This app works out the real sky above home for the next 30 nights: when it truly gets dark, where the Moon and planets are, the forecast, and one thing to look for each night. A live chart shows which stars survive the light pollution, and a calendar feed puts the good nights on my phone.</p><ul class="chips"><li>Python</li><li>FastAPI</li><li>Skyfield</li><li>Home Assistant</li><li>iCal</li></ul></div>
+    </article>
+    <article class="project project-feature project-flip" data-kind="infra" data-reveal>
+      <div class="project-copy"><p class="project-index">Security monitoring</p><h3>Defence box</h3><p>I gave security monitoring its own machine on an isolated network. Wazuh collects events from 13 agents across my servers and VMs, along with the router's logs, while NetFlow records which devices talk to each other. I write detection rules mapped to MITRE ATT&amp;CK, such as spotting port-scan bursts, and investigate what they catch.</p><ul class="chips"><li>Wazuh</li><li>NetFlow</li><li>OPNsense</li><li>MITRE ATT&amp;CK</li><li>Proxmox</li></ul><p class="project-footnote">Events are kept for 30 days, flow records for 14.</p></div>
+      <div class="project-art defence-art">
+        <svg viewBox="0 0 520 340" role="img" aria-labelledby="defence-title">
+          <title id="defence-title">Agents, router logs and NetFlow feed a Wazuh manager on an isolated network, which raises alerts from detection rules</title>
+          <rect class="d-zone" x="196" y="22" width="304" height="296" rx="4"/>
+          <text class="d-zone-label" x="212" y="44">ISOLATED NETWORK</text>
+          <g class="d-src"><rect x="20" y="52" width="140" height="56" rx="3"/><text x="36" y="76">13 AGENTS</text><text class="d-sub" x="36" y="94">servers &amp; VMs</text></g>
+          <g class="d-src"><rect x="20" y="142" width="140" height="56" rx="3"/><text x="36" y="166">ROUTER LOGS</text><text class="d-sub" x="36" y="184">firewall events</text></g>
+          <g class="d-src"><rect x="20" y="232" width="140" height="56" rx="3"/><text x="36" y="256">NETFLOW</text><text class="d-sub" x="36" y="274">who talks to whom</text></g>
+          <path class="d-flow" d="M160 80 H200 Q214 80 214 94 V156 Q214 170 228 170 H236"/>
+          <path class="d-flow" d="M160 170 H236"/>
+          <path class="d-flow" d="M160 260 H200 Q214 260 214 246 V184 Q214 170 228 170 H236"/>
+          <g class="d-core"><rect x="236" y="130" width="124" height="80" rx="3"/><text x="252" y="162">WAZUH</text><text class="d-sub" x="252" y="182">rules · MITRE</text><text class="d-sub" x="252" y="198">ATT&amp;CK mapping</text></g>
+          <path class="d-flow d-flow-out" d="M360 170 H392"/>
+          <g class="d-alert"><rect x="392" y="140" width="92" height="60" rx="3"/><circle class="d-pulse" cx="410" cy="160" r="5"/><text x="422" y="164">ALERT</text><text class="d-sub" x="406" y="186">T1046 scan</text></g>
+        </svg>
+      </div>
+    </article>
+    <article class="project" data-kind="apps" data-reveal>
+      <div class="project-art shots shots-dark">
+        <figure class="phone phone-back"><img src="img/capo-home.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Capo song library with keys and capo positions"></figure>
+        <figure class="phone phone-front"><img src="img/capo-song.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Capo chord sheet for Amazing Grace with chord diagrams above the lyrics"></figure>
+      </div>
+      <div class="project-copy"><p class="project-index">Web app &amp; music</p><h3>Capo</h3><p>I play acoustic guitar, mostly open chords, and wanted a chord sheet app without ads or a subscription. Capo finds chord sheets, saves them to my own library and shows chord diagrams, autoscroll and capo changes. It ranks capo positions by how easy the shapes are, loads a whole album as a setlist, and installs on my phone.</p><ul class="chips"><li>JavaScript</li><li>FastAPI</li><li>SQLite</li><li>PWA</li><li>Docker</li></ul></div>
+    </article>
+    <article class="project" data-kind="apps" data-reveal>
+      <div class="project-art shots shots-dark">
+        <figure class="phone phone-back"><img src="img/lyrics-lines.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Lyrics Card with two lyric lines selected for a card"></figure>
+        <figure class="phone phone-front"><img src="img/lyrics-card.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Lyrics Card editor showing a square purple card with four lines of Amazing Grace"></figure>
+      </div>
+      <div class="project-copy"><p class="project-index">Web app &amp; design tool</p><h3>Lyrics Card</h3><p>Spotify's lyric cards can't be saved as images, so I made my own. Search for a song or paste a Spotify link, tap the lines you want, and save a card in square, post or story size, coloured to match the album art. It also plays synced lyrics that follow along with the song.</p><ul class="chips"><li>JavaScript</li><li>Canvas</li><li>FastAPI</li><li>LRCLIB</li><li>Spotify API</li></ul></div>
+    </article>
+    <article class="project" data-kind="tools" data-reveal>
+      <div class="project-art shots shots-light">
+        <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>CodeShuttle</span></div><div class="browser-view"><img src="img/codeshuttle.webp" width="830" height="676" loading="lazy" decoding="async" alt="CodeShuttle: a box for pasting snippets or logs, an attach button, and recent shared items"></div></div>
+      </div>
       <div class="project-copy"><p class="project-index">Application &amp; packaging</p><h3><a href="https://github.com/ghimireaacs/codeshuttle" target="_blank" rel="noopener">CodeShuttle <span aria-hidden="true">↗</span></a></h3><p>I built a small Flask and SQLite app for sharing snippets, logs and files across the lab. It's packaged as a Docker image on GHCR.</p><ul class="chips"><li>Python</li><li>Flask</li><li>SQLite</li><li>Docker</li></ul></div>
     </article>
-    <article class="project project-notifier" data-reveal>
+    <article class="project project-notifier" data-kind="tools" data-reveal>
       <div class="project-art notifier-art" aria-hidden="true"><div class="notifier-panel"><div class="notifier-heading"><span class="notifier-dot"></span><span>RSS / new upload</span><svg viewBox="0 0 24 24" focusable="false"><path d="M 7 10 a 5 5 0 0 1 10 0 v 5 l 2 3 H 5 l 2 -3 Z M 10 21 h 4"/></svg></div><strong>Something new<br><em>to watch.</em></strong><div class="notifier-targets"><span>Discord</span><span>Mattermost</span><span>ntfy</span></div></div></div>
       <div class="project-copy"><p class="project-index">Python &amp; integrations</p><h3>YouTube notifier</h3><p>I wanted new uploads from channels I follow to arrive where I already check messages. I built a Dockerized Python bot that reads RSS feeds and sends updates to Discord, Mattermost and ntfy. Chat commands, reactions and a web dashboard manage subscriptions and watch history, with duplicate tracking and filters to keep notifications useful.</p><ul class="chips"><li>Python</li><li>RSS</li><li>WebSockets</li><li>aiohttp</li><li>Docker</li></ul></div>
+    </article>
+    <article class="project project-feature" data-kind="tools" data-reveal>
+      <div class="project-copy"><p class="project-index">VS Code extension</p><h3><a href="https://marketplace.visualstudio.com/items?itemName=ghimireaacs.mocha-markdown-preview" target="_blank" rel="noopener">Mocha Markdown Preview <span aria-hidden="true">↗</span></a></h3><p>I write most of my notes in Markdown, and VS Code's preview felt plain next to Obsidian. My extension restyles it with the Catppuccin Mocha palette and renders the callouts, task lists and highlights the built-in preview ignores. It's free on the VS Code Marketplace.</p><ul class="chips"><li>VS Code</li><li>Markdown</li><li>CSS</li><li>JavaScript</li></ul></div>
+      <div class="project-art shots shots-dark shots-pan">
+        <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>notes.md · Preview</span></div><div class="browser-view"><img src="img/mocha.webp" width="1200" height="1060" loading="lazy" decoding="async" alt="A Markdown note in the Mocha preview: purple and blue headings, a tip callout, checked task items, a warning callout and a table"></div></div>
+      </div>
     </article>
   </div>
   <article class="project-aside" data-reveal>
     <div><p class="eyebrow">Everyday automation</p><h3>Useful around <br>the house.</h3></div>
     <div><p>I use Home Assistant to bring lighting, device controls and useful information together. I've integrated Tuya devices across VLANs, built responsive room dashboards and customized ESPHome firmware for an ESP32 touchscreen. Working through details like a bulb's reversed colour-temperature mapping is part of making those controls useful in daily life.</p><ul class="chips"><li>Home Assistant</li><li>Tuya Local</li><li>ESPHome</li><li>ESP32</li></ul></div>
-  </article>
-  <article class="project-aside" data-reveal>
-    <div><p class="eyebrow">VS Code extension</p><h3><a href="https://marketplace.visualstudio.com/items?itemName=ghimireaacs.mocha-markdown-preview" target="_blank" rel="noopener">Mocha Markdown <br>Preview <span aria-hidden="true">↗</span></a></h3></div>
-    <div><p>I write most of my notes in Markdown, and VS Code's preview felt plain next to Obsidian. So I designed a small extension that restyles it with the Catppuccin Mocha palette and renders callouts, task lists and highlights. I built it with Claude: I decided what it should do and tested it on my own notes, and Claude wrote most of the code. It's free on the VS Code Marketplace.</p><ul class="chips"><li>VS Code</li><li>Markdown</li><li>CSS</li><li>JavaScript</li><li>Claude</li></ul></div>
   </article>
 <details class="architecture-details" id="map"><summary><span>Explore the homelab architecture</span><span class="disclosure-sign" aria-hidden="true">+</span></summary><p class="disclosure-intro">A simplified view of the network, application platforms and supporting tools. The setup evolves as I experiment.</p><figure class="map-sheet" data-reveal><div class="map-header"><span>Infrastructure / logical view</span><span aria-hidden="true">[ 01 → 06 ]</span></div><div class="map-scroll" tabindex="0" role="region" aria-label="Architecture diagram; scroll horizontally on small screens"><svg viewBox="0 0 960 540" role="img" aria-labelledby="map-title map-desc">
       <title id="map-title">Homelab architecture overview</title>
