@@ -37,6 +37,36 @@
     }
   });
 
+
+  const deck = document.querySelector("[data-deck]");
+  if (deck) {
+    const stack = deck.querySelector(".deck-stack");
+    const cards = [...deck.querySelectorAll(".deck-card")];
+    const name = deck.querySelector(".deck-name");
+    const count = deck.querySelector(".deck-count");
+    let order = cards.map((_, i) => i);
+    let busy = false;
+    const layout = () => {
+      order.forEach((cardIndex, pos) => { cards[cardIndex].dataset.pos = pos < 3 ? String(pos) : "rest"; });
+      const top = cards[order[0]];
+      name.textContent = top.dataset.name;
+      count.textContent = `${order[0] + 1} / ${cards.length}`;
+      const img = cards[order[1]].querySelector("img");
+      if (img) img.loading = "eager";
+    };
+    stack.addEventListener("click", () => {
+      if (busy) return;
+      const top = cards[order[0]];
+      order.push(order.shift());
+      if (!root.classList.contains("motion-enabled")) { layout(); return; }
+      busy = true;
+      top.classList.add("is-flicking");
+      setTimeout(layout, 260);
+      top.addEventListener("animationend", () => { top.classList.remove("is-flicking"); busy = false; }, { once: true });
+    });
+    layout();
+  }
+
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
